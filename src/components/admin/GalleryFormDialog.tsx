@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { AdaptiveVideo } from "@/components/ui/adaptive-video";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -210,8 +211,24 @@ export function GalleryFormDialog({
           </div>
 
           <div className="overflow-hidden rounded-[12px] border border-dashed border-[#0061FF]/35 bg-[#E8F0FF]/30">
-            <div className="relative aspect-[16/9] bg-slate-100/80">
-              {preview ? (
+            <div
+              className={cn(
+                "relative bg-slate-100/80",
+                values.type === "video" && values.src
+                  ? "flex justify-center p-2"
+                  : "aspect-[16/9]",
+              )}
+            >
+              {values.type === "video" && values.src ? (
+                <AdaptiveVideo
+                  key={values.src}
+                  controls
+                  playsInline
+                  poster={values.thumbnailUrl || undefined}
+                  src={values.src}
+                  className="max-w-full rounded-[8px]"
+                />
+              ) : preview ? (
                 <img src={preview} alt="" className="h-full w-full object-cover" />
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center">

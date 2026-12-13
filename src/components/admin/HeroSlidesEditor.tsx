@@ -29,6 +29,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { AdaptiveVideo } from "@/components/ui/adaptive-video";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -531,7 +532,16 @@ function SlideThumb({ slide }: { slide: HeroSlide }) {
     );
   }
 
-  return <img src={src} alt="" className="h-[72px] w-[112px] object-cover" />;
+  return (
+    <img
+      src={src}
+      alt=""
+      className={cn(
+        "h-[72px] w-[112px]",
+        slide.type === "video" ? "bg-slate-900 object-contain" : "object-cover",
+      )}
+    />
+  );
 }
 
 function SlidePreview({
@@ -552,13 +562,20 @@ function SlidePreview({
         {slide.type === "image" ? (
           <img src={slide.mediaUrl} alt="" className="aspect-[16/10] w-full object-cover" />
         ) : (
-          <div className="relative">
-            <img src={previewSrc} alt="" className="aspect-[16/10] w-full object-cover" />
-            <span className="absolute inset-0 flex items-center justify-center bg-slate-950/20">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#0061FF] shadow">
-                <Play className="ml-0.5 h-4 w-4 fill-current" />
-              </span>
-            </span>
+          <div className="relative flex justify-center bg-slate-100">
+            {slide.mediaUrl ? (
+              <AdaptiveVideo
+                key={slide.mediaUrl}
+                controls
+                playsInline
+                preload="metadata"
+                poster={slide.posterUrl || undefined}
+                src={slide.mediaUrl}
+                className="max-w-full"
+              />
+            ) : (
+              <img src={previewSrc} alt="" className="aspect-[16/10] w-full object-contain" />
+            )}
           </div>
         )}
         <label className="flex cursor-pointer items-center justify-center gap-2 border-t border-slate-100 py-2.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50">

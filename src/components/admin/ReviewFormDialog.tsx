@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { AdaptiveVideo } from "@/components/ui/adaptive-video";
 import { Button } from "@/components/ui/button";
 import { isRealProfileImage } from "@/lib/profile-image";
 import {
@@ -317,6 +318,18 @@ export function ReviewFormDialog({
                       src={values.mediaUrl}
                       alt=""
                       className="max-h-44 w-full object-cover"
+                    />
+                  </div>
+                ) : null}
+                {values.type === "video" && values.mediaUrl ? (
+                  <div className="flex justify-center overflow-hidden rounded-[12px] border border-slate-200 bg-white p-2">
+                    <AdaptiveVideo
+                      key={values.mediaUrl}
+                      controls
+                      playsInline
+                      poster={values.thumbnailUrl || undefined}
+                      src={values.mediaUrl}
+                      className="max-w-full rounded-[8px]"
                     />
                   </div>
                 ) : null}
